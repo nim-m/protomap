@@ -10,7 +10,7 @@ library(tibble)
 library(readr)
 library(dplyr)
 
-parse_protocol_with_llm <- function(staged_text_path, schema_path, model_name = "llama3.2") {
+parse_protocol_with_llm <- function(staged_text_path, schema_path, model_name = "qwen2.5:3b") {
 
   message("--- Step 2: Parsing text with LLM (", model_name, ") ---")
 
