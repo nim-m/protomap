@@ -64,7 +64,7 @@ parse_protocol_with_llm <- function(staged_text_path, schema_path, model_name = 
 
   # chat_structured guarantees a clean R list matching the type layout
   extracted_list <- chat$chat_structured(
-    text = user_prompt,
+    user_prompt,
     type = protocol_structure
   )
 
