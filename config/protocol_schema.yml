@@ -1,55 +1,44 @@
-$schema: https://json-schema.org/draft/2020-12/schema
-title: ClinicalTrialProtocolSchema
-description: Schema for extracting structured metadata from a clinical trial protocol
-  document.
-type: object
+# ==============================================================================
+# Master Protocol Extraction Schema (User Editable)
+# ==============================================================================
+
+version: "1.0"
+title: "Clinical Trial Metadata Schema"
+
 properties:
-  protocol_id:
+  trial_id:
     type: string
-    description: The unique protocol identification number, study code, or NCT ID.
-  trial_title:
+    description: "Unique protocol or trial identifier (e.g., NN9487-7612)"
+
+  category:
     type: string
-    description: The full or official title of the clinical trial.
-  phase:
+    description: "Top-level domain classification"
+    enum: ["Endpoint", "Data Collection Form", "Study Population", "Dosing", "Overview", "Study Design", "Special Assessments"]
+
+  element:
     type: string
-    enum:
-    - Phase 1
-    - Phase 2
-    - Phase 3
-    - Phase 4
-    - Phase 1/2
-    - Phase 2/3
-    - Not Applicable
-    description: The development phase of the clinical trial.
-  study_design:
+    description: "Standardized element or form name (e.g., 'Overall Survival', 'Adverse Events', 'Vital Signs', 'RECIST 1.1')"
+
+  endpoint_level:
     type: string
-    description: The type of study design, e.g., randomized, double-blind, parallel-group,
-      open-label.
-  primary_endpoint:
+    description: "For Endpoints ONLY: Hierarchy level in protocol. Leave null for Forms."
+    enum: ["Primary", "Secondary", "Exploratory"]
+
+  endpoint_domain:
     type: string
-    description: The main objective or primary outcome measure used to evaluate the
-      trial's success.
-  secondary_endpoints:
-    type: array
-    items:
-      type: string
-    description: A list of the key secondary outcome measures or objectives.
-  inclusion_criteria:
-    type: array
-    items:
-      type: string
-    description: List the core inclusion criteria required for participant eligibility.
-  exclusion_criteria:
-    type: array
-    items:
-      type: string
-    description: List the core exclusion criteria that disqualify a participant from
-      the trial.
-  sample_size:
-    type: integer
-    description: The target or planned total number of subjects to be randomized or
-      enrolled.
-required:
-- protocol_id
-- trial_title
-- primary_endpoint
+    description: "For Endpoints ONLY: Functional domain. Leave null for Forms."
+    enum: ["Efficacy", "Safety", "PK/PD", "PRO"]
+
+  form_type:
+    type: string
+    description: "For Forms ONLY: Primary purpose. Leave null for Endpoints."
+    enum: ["Safety", "Efficacy", "Baseline/Admin", "PRO/QoL"]
+
+  form_standard:
+    type: string
+    description: "For Forms ONLY: Operational standard. Leave null for Endpoints."
+    enum: ["Standard CDISC", "Vendor eCOA", "Custom/Exploratory"]
+
+  description:
+    type: string
+    description: "Verbatim text snippet or supporting context from the protocol text."
